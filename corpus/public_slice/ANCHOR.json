@@ -1,0 +1,12 @@
+{
+  "file": "slice_7117_7203.jsonl",
+  "first_seq": 7117,
+  "last_seq": 7203,
+  "rows": 87,
+  "predecessor_seq": 7116,
+  "predecessor_sha256": "83a26aa1ae7d100da3663a15435d4ff549c3118d5050d1f1862c4ac0181c832c",
+  "head_seq": 7203,
+  "head_sha256": "5307336d9e9f0bd441e587023ac09cca7118bc8d89dc88660579484a2164662d",
+  "hash_rule": "sha256 of the previous physical line of the registry, as UTF-8 bytes, without its trailing newline",
+  "head_published_utc_date": "2026-10-15"
+}

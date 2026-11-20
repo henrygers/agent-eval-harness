@@ -1,0 +1,16 @@
+# Never commit local data, outputs or anything that could hold a credential.
+data/
+out/
+*.pyc
+__pycache__/
+.pytest_cache/
+hostile_report.json
+*.env
+.env*
+*.key
+*.pem
+id_rsa*
+*.ots.bak
+# The staging-time scratch folder lives outside this tree (_work/repo1), listed here in case it is ever copied in.
+_work/
+_build_DO_NOT_PUBLISH/

@@ -1,0 +1,71 @@
+# PROVENANCE: copied 2026-11-05 (UTC) by seat PEPE from <estate>/SEAT_FLOKI_.../scratch/g_numbers/g03_summary.txt (source dated 2026-10-15, source sha256 11d8d5001628af030214fe17a313461b64070d9b894cb5094b567bec6ce9bba0). Output of g03_numbers.py over the full registry (15,144 rows, not published). Redaction: 1 generic registry id carrying a machine nickname rewritten.
+registry sha256 at read: 5a7bddc8ba6a595536ac89da73f29f9a22a4466fc354e0b4ae737bf7960aa40d bytes 16290017 rows 15144 last seq 15144 2026-10-15T04:20:09Z
+TIE-OUT s03 replication since 2026-08-21 : 730 {'NONPASS': 332, 'PASS': 398}
+v2 verdict rows (all dates): 1067 {'PASS': 554, 'NONPASS': 476, 'VOID': 37}
+v2 VOID tokens: {'VOID:NOT_A_GRADE': 1, 'VOID:NO_VERDICT': 30, 'VOID:INVALIDATED': 3, 'VOID:NOT_A_VERDICT': 1, 'VOID:VOID': 1, 'VOID:TAINTED': 1}
+v2 verdict rows since 2026-08-21 : 807 {'NONPASS': 343, 'PASS': 427, 'VOID': 37}
+rows anywhere carrying a VOID token in event/status/verdict: 42 {'INVALIDATED': 4, 'NOT_A_GRADE': 2, 'NO_VERDICT': 32, 'NOT_A_VERDICT': 2, 'VOID': 1, 'TAINTED': 1}
+occupancy timeline points: 128 first (datetime.datetime(2026, 9, 3, 7, 34, 58), 'Anthropic') families seen: ['Anthropic', 'OpenAI']
+generic ids excluded from linking (>150 rows or empty): ['', '[REDACTED-GENERIC-ID]']
+wrote verdict_rows.csv 1067
+grader family source: {'none': 727, 'grader_keys': 102, 'model_keys': 87, 'grader_id_prefix': 135, 'event_text': 14, 'status_text': 2}
+builder family source: {'builder_id_prefix': 22, 'same_id_builder_rows': 194, 'builder_keys': 49, 'none': 406, 'linked_builder_seq': 15, 'seat_occupant_fallback': 381}
+
+TABLE 3a builder x grader family (all verdict rows):
+   {'builder_family': 'UNKNOWN', 'grader_family': 'UNKNOWN', 'relation': 'UNKNOWN', 'n': 329, 'PASS': 116, 'NONPASS': 192, 'VOID': 21, 'nonpass_rate_of_decided': '0.62', 'fatal_marked': 0, 'fatal_rate': '0.00'}
+   {'builder_family': 'OpenAI', 'grader_family': 'UNKNOWN', 'relation': 'UNKNOWN', 'n': 276, 'PASS': 183, 'NONPASS': 83, 'VOID': 10, 'nonpass_rate_of_decided': '0.31', 'fatal_marked': 33, 'fatal_rate': '0.12'}
+   {'builder_family': 'Anthropic', 'grader_family': 'UNKNOWN', 'relation': 'UNKNOWN', 'n': 107, 'PASS': 72, 'NONPASS': 32, 'VOID': 3, 'nonpass_rate_of_decided': '0.31', 'fatal_marked': 7, 'fatal_rate': '0.07'}
+   {'builder_family': 'OpenAI', 'grader_family': 'Anthropic', 'relation': 'CROSS', 'n': 103, 'PASS': 50, 'NONPASS': 52, 'VOID': 1, 'nonpass_rate_of_decided': '0.51', 'fatal_marked': 28, 'fatal_rate': '0.27'}
+   {'builder_family': 'OpenAI', 'grader_family': 'OpenAI', 'relation': 'SAME', 'n': 55, 'PASS': 22, 'NONPASS': 33, 'VOID': 0, 'nonpass_rate_of_decided': '0.60', 'fatal_marked': 0, 'fatal_rate': '0.00'}
+   {'builder_family': 'Anthropic', 'grader_family': 'Anthropic', 'relation': 'SAME', 'n': 51, 'PASS': 40, 'NONPASS': 10, 'VOID': 1, 'nonpass_rate_of_decided': '0.20', 'fatal_marked': 1, 'fatal_rate': '0.02'}
+   {'builder_family': 'UNKNOWN', 'grader_family': 'OpenAI', 'relation': 'UNKNOWN', 'n': 51, 'PASS': 14, 'NONPASS': 36, 'VOID': 1, 'nonpass_rate_of_decided': '0.72', 'fatal_marked': 0, 'fatal_rate': '0.00'}
+   {'builder_family': 'xAI', 'grader_family': 'xAI', 'relation': 'SAME', 'n': 30, 'PASS': 18, 'NONPASS': 12, 'VOID': 0, 'nonpass_rate_of_decided': '0.40', 'fatal_marked': 0, 'fatal_rate': '0.00'}
+   {'builder_family': 'UNKNOWN', 'grader_family': 'xAI', 'relation': 'UNKNOWN', 'n': 17, 'PASS': 13, 'NONPASS': 4, 'VOID': 0, 'nonpass_rate_of_decided': '0.24', 'fatal_marked': 0, 'fatal_rate': '0.00'}
+   {'builder_family': 'DeepSeek', 'grader_family': 'UNKNOWN', 'relation': 'UNKNOWN', 'n': 12, 'PASS': 12, 'NONPASS': 0, 'VOID': 0, 'nonpass_rate_of_decided': '0.00', 'fatal_marked': 0, 'fatal_rate': '0.00'}
+   {'builder_family': 'Anthropic', 'grader_family': 'OpenAI', 'relation': 'CROSS', 'n': 11, 'PASS': 3, 'NONPASS': 8, 'VOID': 0, 'nonpass_rate_of_decided': '0.73', 'fatal_marked': 1, 'fatal_rate': '0.09'}
+   {'builder_family': 'OpenAI', 'grader_family': 'DeepSeek', 'relation': 'CROSS', 'n': 9, 'PASS': 4, 'NONPASS': 5, 'VOID': 0, 'nonpass_rate_of_decided': '0.56', 'fatal_marked': 0, 'fatal_rate': '0.00'}
+   {'builder_family': 'UNKNOWN', 'grader_family': 'Anthropic', 'relation': 'UNKNOWN', 'n': 7, 'PASS': 1, 'NONPASS': 6, 'VOID': 0, 'nonpass_rate_of_decided': '0.86', 'fatal_marked': 0, 'fatal_rate': '0.00'}
+   {'builder_family': 'xAI', 'grader_family': 'UNKNOWN', 'relation': 'UNKNOWN', 'n': 3, 'PASS': 2, 'NONPASS': 1, 'VOID': 0, 'nonpass_rate_of_decided': '0.33', 'fatal_marked': 0, 'fatal_rate': '0.00'}
+   {'builder_family': 'Anthropic', 'grader_family': 'xAI', 'relation': 'CROSS', 'n': 2, 'PASS': 2, 'NONPASS': 0, 'VOID': 0, 'nonpass_rate_of_decided': '0.00', 'fatal_marked': 0, 'fatal_rate': '0.00'}
+   {'builder_family': 'UNKNOWN', 'grader_family': 'DeepSeek', 'relation': 'UNKNOWN', 'n': 2, 'PASS': 1, 'NONPASS': 1, 'VOID': 0, 'nonpass_rate_of_decided': '0.50', 'fatal_marked': 0, 'fatal_rate': '0.00'}
+   {'builder_family': 'xAI', 'grader_family': 'OpenAI', 'relation': 'CROSS', 'n': 1, 'PASS': 0, 'NONPASS': 1, 'VOID': 0, 'nonpass_rate_of_decided': '1.00', 'fatal_marked': 0, 'fatal_rate': '0.00'}
+   {'builder_family': 'DeepSeek', 'grader_family': 'DeepSeek', 'relation': 'SAME', 'n': 1, 'PASS': 1, 'NONPASS': 0, 'VOID': 0, 'nonpass_rate_of_decided': '0.00', 'fatal_marked': 0, 'fatal_rate': '0.00'}
+by relation: {'UNKNOWN': {'n': 804, 'PASS': 414, 'fatal': 40, 'NONPASS': 355, 'VOID': 35}, 'SAME': {'n': 137, 'PASS': 81, 'fatal': 1, 'NONPASS': 55, 'VOID': 1}, 'CROSS': {'n': 126, 'PASS': 59, 'fatal': 29, 'NONPASS': 66, 'VOID': 1}}
+by relation excluding seat-occupant fallback builder attribution: {'UNKNOWN': {'n': 531, 'PASS': 227, 'fatal': 4, 'NONPASS': 278, 'VOID': 26}, 'SAME': {'n': 133, 'PASS': 79, 'fatal': 1, 'NONPASS': 53, 'VOID': 1}, 'CROSS': {'n': 22, 'PASS': 9, 'fatal': 1, 'NONPASS': 13}}
+relation by month: {'2026-08|CROSS': {'n': 11, 'PASS': 5, 'NONPASS': 6}, '2026-08|SAME': {'n': 89, 'PASS': 43, 'NONPASS': 46}, '2026-08|UNKNOWN': {'n': 444, 'PASS': 167, 'NONPASS': 254, 'VOID': 23}, '2026-09|CROSS': {'n': 95, 'NONPASS': 51, 'PASS': 43, 'VOID': 1}, '2026-09|SAME': {'n': 47, 'NONPASS': 8, 'PASS': 38, 'VOID': 1}, '2026-09|UNKNOWN': {'n': 308, 'PASS': 226, 'NONPASS': 70, 'VOID': 12}, '2026-10|CROSS': {'n': 20, 'PASS': 11, 'NONPASS': 9}, '2026-10|SAME': {'n': 1, 'NONPASS': 1}, '2026-10|UNKNOWN': {'n': 52, 'PASS': 21, 'NONPASS': 31}}
+
+CLAIM regex: event ~ /BUILD|BUILDER|WORKER|TERMINAL|CANDIDATE|SEALED|IMPLEMENT|REPAIR/ AND (event + status[:80]) ~ /DONE|COMPLETE|PASS_SELF|SELF_PASS|READY|INSTALL_CANDIDATE|PASS_PENDING|BUILT|SEALED|SUCCEEDED|SUCCESS|(?<![A-Z])PASS(?![A-Z])/ AND NOT /FAIL|NONPASS|NON-PASS|ABORT|BLOCKED|ERROR|REFUS|INCOMPLETE|NOT_READY|NOT_COMPLETE|PARTIAL|TIMEOUT|KILLED|STALL|NOT_A_PASS|DISPATCH|LAUNCH|STARTED|ARMED|QUEUED|PENDING_START/ AND row is not a verdict row; OR builder_claim field ~ PASS (not NOT_A_PASS)
+claims: 620 by rule {'regex': 575, 'builder_claim_field': 45}
+  exact-id/seq-ref first verdict within 7d: {'NONE': 556, 'PASS': 33, 'NONPASS': 30, 'VOID': 1}
+  exact OR component first verdict within 7d: {'NONE': 435, 'NONPASS': 107, 'PASS': 68, 'VOID': 10}
+  builder_claim-field subset: 45 exact: {'NONE': 44, 'PASS': 1} comp: {'NONE': 36, 'NONPASS': 2, 'PASS': 7}
+  claims by month: [('2026-08', 468), ('2026-09', 115), ('2026-10', 37)]
+
+install rows: 134 {'event': 132, 'installed_field': 2} by month [('2026-08', 38), ('2026-09', 67), ('2026-10', 29)]
+INSTALL regex: event ~ /INSTALLED|INSTALL_EFFECT|INSTALL_COMPLETE|(?<![A-Z])LOADED(?![A-Z])|DEPLOYED/ AND NOT /NOT_INSTALLED|NO_INSTALL|UNINSTALL|BLOCKED|NOT_LOADED|REFUS|ABORT|PENDING|CANDIDATE|AUTHORI[SZ]|WOULD|PLAN|PROPOS|REQUEST|NOT_|_NOT|NONE|ZERO/; OR installed field is a non-empty dict or true
+install rows with a pre-install decided verdict (same id or component, 30d): 18
+final pre-install verdict outcome: {'NONE': 116, 'PASS': 9, 'NONPASS': 9}
+2x2 (relation, later rollback-or-effect-NONPASS within 14d) over install rows: [(('CROSS', 0), 1), (('NO_PRE_VERDICT', 0), 115), (('NO_PRE_VERDICT', 1), 1), (('SAME', 0), 5), (('UNKNOWN', 0), 10), (('UNKNOWN', 1), 2)]
+2x2 excluding seat-occupant fallback: [(('NO_PRE_VERDICT', 0), 115), (('NO_PRE_VERDICT', 1), 1), (('SAME', 0), 5), (('UNKNOWN', 0), 4), (('UNKNOWN', 1), 1)]
+2x2 first install per component: 117 [(('CROSS', 0), 1), (('NO_PRE_VERDICT', 0), 105), (('NO_PRE_VERDICT', 1), 1), (('UNKNOWN', 0), 8), (('UNKNOWN', 1), 2)]
+2x2 by month of install (relation, bad): [(('2026-08', 'NO_PRE_VERDICT', 0), 29), (('2026-08', 'NO_PRE_VERDICT', 1), 1), (('2026-08', 'SAME', 0), 5), (('2026-08', 'UNKNOWN', 0), 2), (('2026-08', 'UNKNOWN', 1), 1), (('2026-09', 'NO_PRE_VERDICT', 0), 61), (('2026-09', 'UNKNOWN', 0), 6), (('2026-10', 'CROSS', 0), 1), (('2026-10', 'NO_PRE_VERDICT', 0), 25), (('2026-10', 'UNKNOWN', 0), 2), (('2026-10', 'UNKNOWN', 1), 1)]
+
+TIME COST over installed components: 118 | hours median 0.0 p90 1.0 max 304.8 | rounds median 0.0 max 5
+  components with >=1 verdict round: 13 | hours median 1.5 p90 5.6 | rounds median 2.0 p90 3.8000000000000007 max 5
+  top 8 by rounds:
+     {'comp': 'RUNNER-EMERGENCY-CLOSE', 'first_seq': 14837, 'first_ts': '2026-10-13T20:58:43Z', 'final_install_seq': 14867, 'final_install_ts': '2026-10-14T06:36:53Z', 'hours': 9.64, 'verdict_rounds': 5, 'nonpass_rounds': 5, 'install_rows': 1, 'ids': 1}
+     {'comp': 'RUNNER-STOPFILL-PRICE', 'first_seq': 14894, 'first_ts': '2026-10-14T11:06:00Z', 'final_install_seq': 14904, 'final_install_ts': '2026-10-14T12:23:41Z', 'hours': 1.29, 'verdict_rounds': 4, 'nonpass_rounds': 4, 'install_rows': 1, 'ids': 1}
+     {'comp': 'RUNNER-STOPFILL-SFPD1', 'first_seq': 15122, 'first_ts': '2026-10-15T00:12:57Z', 'final_install_seq': 15129, 'final_install_ts': '2026-10-15T00:31:19Z', 'hours': 0.31, 'verdict_rounds': 3, 'nonpass_rounds': 3, 'install_rows': 1, 'ids': 1}
+     {'comp': 'ATOMIC-INSTALLED-RE', 'first_seq': 1690, 'first_ts': '2026-08-09T22:38:17Z', 'final_install_seq': 1763, 'final_install_ts': '2026-08-09T23:13:08Z', 'hours': 0.58, 'verdict_rounds': 2, 'nonpass_rounds': 2, 'install_rows': 7, 'ids': 3}
+     {'comp': 'ALANIS-TRANSACTIONAL-STAGE-CANARY', 'first_seq': 1945, 'first_ts': '2026-08-10T03:49:22Z', 'final_install_seq': 2010, 'final_install_ts': '2026-08-10T06:12:42Z', 'hours': 2.39, 'verdict_rounds': 2, 'nonpass_rounds': 2, 'install_rows': 1, 'ids': 4}
+     {'comp': 'RUNNER-PREOPEN-ATTENTION', 'first_seq': 6150, 'first_ts': '2026-09-16T07:37:08Z', 'final_install_seq': 6196, 'final_install_ts': '2026-09-16T09:27:15Z', 'hours': 1.84, 'verdict_rounds': 2, 'nonpass_rounds': 0, 'install_rows': 1, 'ids': 1}
+     {'comp': 'RUNNER-STOP-CANCEL-SETTLE', 'first_seq': 14783, 'first_ts': '2026-10-13T11:04:22Z', 'final_install_seq': 14794, 'final_install_ts': '2026-10-13T12:58:46Z', 'hours': 1.91, 'verdict_rounds': 2, 'nonpass_rounds': 1, 'install_rows': 1, 'ids': 1}
+     {'comp': 'ALANIS-PRODUCTION-RECONCILER', 'first_seq': 1478, 'first_ts': '2026-08-09T20:22:39Z', 'final_install_seq': 1484, 'final_install_ts': '2026-08-09T20:24:02Z', 'hours': 0.02, 'verdict_rounds': 1, 'nonpass_rounds': 0, 'install_rows': 1, 'ids': 2}
+
+MONTH TABLE:
+   {'month': '2026-08', 'rows': 3694, 'verdict_rows': 544, 'PASS': 215, 'NONPASS': 306, 'VOID': 23, 'nonpass_rate_of_decided': '0.59', 'void_rate': '0.042', 'fatal_marked_verdicts': 0, 'fatal_veto_rows': 0, 'rollback_rows': 34, 'henry_action_required': 18, 'claims': 468, 'install_rows': 38}
+   {'month': '2026-09', 'rows': 5456, 'verdict_rows': 450, 'PASS': 307, 'NONPASS': 129, 'VOID': 14, 'nonpass_rate_of_decided': '0.30', 'void_rate': '0.031', 'fatal_marked_verdicts': 66, 'fatal_veto_rows': 36, 'rollback_rows': 6, 'henry_action_required': 51, 'claims': 115, 'install_rows': 67}
+   {'month': '2026-10', 'rows': 5994, 'verdict_rows': 73, 'PASS': 32, 'NONPASS': 41, 'VOID': 0, 'nonpass_rate_of_decided': '0.56', 'void_rate': '0.000', 'fatal_marked_verdicts': 4, 'fatal_veto_rows': 2, 'rollback_rows': 5, 'henry_action_required': 41, 'claims': 37, 'install_rows': 29}
+
+GEN-number mentions (max 5): [(34, 1), (917, 1), (1217, 1), (20260913, 3), (20261002, 6)]
+SPARK-prefixed id rows: 52 [['OpenAI'], ['Anthropic', 'OpenAI'], ['OpenAI'], ['Anthropic', 'OpenAI'], ['OpenAI']]

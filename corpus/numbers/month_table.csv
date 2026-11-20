@@ -1,0 +1,4 @@
+month,rows,verdict_rows,PASS,NONPASS,VOID,nonpass_rate_of_decided,void_rate,fatal_marked_verdicts,fatal_veto_rows,rollback_rows,henry_action_required,claims,install_rows
+2026-08,3694,544,215,306,23,0.59,0.042,0,0,34,18,468,38
+2026-09,5456,450,307,129,14,0.30,0.031,66,36,6,51,115,67
+2026-10,5994,73,32,41,0,0.56,0.000,4,2,5,41,37,29

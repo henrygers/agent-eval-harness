@@ -1,0 +1,5 @@
+{"type": "system", "subtype": "init", "cwd": "/tmp/demo_review_root", "session_id": "00000000-0000-4000-8000-000000000001", "tools": "__TOOLS__", "mcp_servers": [], "model": "demo-model", "claude_code_version": "0.0.0", "memory_paths": {"auto": "__MEMDIR__"}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "Reading the packet."}]}}
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "content": "REVIEW_BRIEF.md: the claim is X"}]}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "Finding 1 (FATAL): the claim is not supported."}]}}
+{"type": "result", "subtype": "success", "result": "# Cold review\n\nFinding 1 (FATAL): the claim is not supported.\n\n### VERDICT: NONPASS-BLOCKING\nVERDICT_ID: DEMO_VERDICT_0001\n"}

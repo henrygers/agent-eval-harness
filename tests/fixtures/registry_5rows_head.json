@@ -1,0 +1,7 @@
+{
+  "rows": 5,
+  "genesis_prev": "0000000000000000000000000000000000000000000000000000000000000000",
+  "head_seq": 5,
+  "head_sha256": "7b5adbbaca54bc004f92f848daf09b87c63cdd82d7756acf7cdd66e6101117b1",
+  "note": "synthetic fixture; head_sha256 is sha256 of the last line without its newline"
+}
