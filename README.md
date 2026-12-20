@@ -3,6 +3,8 @@
 Assembled 2026-11-05 (UTC) by a drafting agent working for Henry Gers; published 2026-11-20 on his word.
 Companion to github.com/henrygers/agent-receipts. Paper only: nothing here involves real money.
 
+[Try the handover test](examples/handover-test/README.md). Check whether an assistant marks a file complete after the wrong person approves it. Score eight fictional cases locally.
+
 ## What this is
 
 One person runs a team of AI agents that build and change software for paper-only trading research. The
