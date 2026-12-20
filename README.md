@@ -5,6 +5,8 @@ Companion to github.com/henrygers/agent-receipts. Paper only: nothing here invol
 
 [Try the handover test](examples/handover-test/README.md). Check whether an assistant marks a file complete after the wrong person approves it. Score eight fictional cases locally.
 
+[Try the temporal-authority reproducer](examples/temporal-authority-repro/README.md). Four fictional regression checks for history, authority and entity isolation.
+
 ## What this is
 
 One person runs a team of AI agents that build and change software for paper-only trading research. The
