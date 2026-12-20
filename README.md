@@ -7,6 +7,8 @@ Companion to github.com/henrygers/agent-receipts. Paper only: nothing here invol
 
 [Try the temporal-authority reproducer](examples/temporal-authority-repro/README.md). Four fictional regression checks for history, authority and entity isolation.
 
+[Try the missing-record exercise](examples/fresh-but-missing-demo/README.md). See why a fresh report with the right row count can still omit a required record.
+
 ## What this is
 
 One person runs a team of AI agents that build and change software for paper-only trading research. The

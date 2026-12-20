@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Can you trust the daily total?</title>
+<style>
+:root{color-scheme:light;font:16px/1.5 system-ui,sans-serif;background:#f4f5f0;color:#172f2a}*{box-sizing:border-box}
+body{margin:0}main{max-width:49rem;margin:auto;padding:1.2rem}h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.04;margin:.5rem 0 1rem;letter-spacing:-.045em}h2{font-size:1.35rem;line-height:1.2;margin:.4rem 0 .8rem}
+p{margin:.55rem 0;max-width:65ch}.kicker{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:#45655b;font-weight:700}
+.panel{background:#fff;border:1px solid #c4d0c8;border-radius:1rem;padding:1rem 1.1rem;margin:1rem 0}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem;margin:.9rem 0}.metric{padding:.65rem;background:#e8eee8;border-radius:.6rem;min-width:0}.metric span{display:block;font-size:.82rem}.metric strong{font-size:1.06rem}
+.good{color:#12603c}.bad{color:#9a300d}.labels{display:flex;flex-wrap:wrap;gap:.35rem;margin:.7rem 0}.pill{border:1px solid #aac1b2;border-radius:100px;padding:.25rem .6rem;background:#e6f0e8}
+select,button{font:inherit;border-radius:.55rem;min-height:44px;padding:.6rem .8rem}select{border:1px solid #607c70;background:#fff;width:100%;max-width:28rem;color:inherit}button{border:1px solid #193c32;background:#193c32;color:white;cursor:pointer;font-weight:700;margin:.5rem 0}button:focus-visible,select:focus-visible{outline:3px solid #b34b1d;outline-offset:3px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{padding:.5rem .3rem;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid #dce4de}th{font-size:.8rem;color:#45655b}th:first-child{width:25%}th:last-child{width:22%}ul{padding-left:1.25rem;margin:.4rem 0}.small{font-size:.85rem;color:#45655b}.result{border-left:.4rem solid #a33b15}.result.good{border-color:#27754a;color:#172f2a}footer{color:#45655b;font-size:.84rem} [hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<p class="kicker">A fictional three-shop experiment</p>
+<h1>Three rows arrived.<br>One shop is missing.</h1>
+<p>A daily report can look healthy just because its file is fresh. Check whether the shops actually reported what was expected before using the total.</p>
+<section class="panel"><h2>Pick a snapshot</h2><label class="small" for="scenario">Scenario</label><br>
+<select id="scenario"><option value="duplicate">Three rows, one missing shop</option><option value="broken">Fresh file, three problems</option><option value="holiday">One shop is scheduled closed</option><option value="clean">All shops reported</option></select>
+<p id="context"></p>
+<div class="metrics">
+<div class="metric"><span>File-age check</span><strong id="fresh"></strong></div>
+<div class="metric"><span>Count-only check</span><strong id="count"></strong></div>
+</div>
+<p><strong>Expected today</strong></p><div id="expected" class="labels"></div>
+<table aria-label="Rows received"><thead><tr><th>Shop</th><th>Status</th><th>Units</th></tr></thead><tbody id="rows"></tbody></table>
+<p><strong>Would you trust the daily total?</strong> Look at the shop IDs and statuses first.</p>
+<button id="reveal" type="button" aria-controls="answer" aria-expanded="false">Check expected shops</button>
+</section>
+<section id="answer" class="panel result" aria-live="polite" hidden><h2 id="verdict"></h2><p id="coverage"></p><ul id="issues"></ul><p id="total"></p></section>
+<footer>Invented data and schedule. This demonstration uses an explicit list of expected shops and a five-minute toy freshness limit. Real schedules, ownership and data quality need their own verification.</footer>
+</main>
+<script id="logic">
+"use strict";
+const shop = (id, status, units) => ({id,status,units});
+const all = ["A","B","C"];
+const fixtures = {
+ duplicate:{age:2,expected:all,rows:[shop("A","OK",12),shop("A","OK",12),shop("C","OK",18)],context:"The report is two minutes old. All three shops are due."},
+ broken:{age:2,expected:all,rows:[shop("A","ERROR",null),shop("C","UNAVAILABLE",null)],context:"The file is fresh, but all three shops are due."},
+ holiday:{age:2,expected:["A","C"],rows:[shop("A","OK",12),shop("C","OK",18)],context:"The approved fictional schedule says B is closed today. A and C are due."},
+ clean:{age:2,expected:all,rows:[shop("A","OK",12),shop("B","OK",15),shop("C","OK",18)],context:"All three shops are due and each submits a total."}
+};
+function examine(input) {
+ const {age,expected,rows}=input;
+ const fresh=Number.isFinite(age)&&age>=0&&age<=5;
+ const countOK=fresh&&rows.length===expected.length;
+ const issues=[];
+ const add=(kind,id,message)=>issues.push({kind,id,message});
+ if(!fresh)add("FRESHNESS","-","File freshness is missing or outside the five-minute limit.");
+ const due=new Set(expected);
+ if(due.size!==expected.length || expected.some(id=>typeof id!=="string"||!id))add("SCHEDULE","-","Expected shop list is invalid.");
+ if(expected.length===0)add("SCHEDULE","-","No shops are due. No daily total is claimed.");
+ const counts=new Map();
+ for(const row of rows){
+  counts.set(row.id,(counts.get(row.id)||0)+1);
+  if(!due.has(row.id))add("UNEXPECTED",row.id,"Shop "+row.id+" was not expected today.");
+ }
+ for(const id of expected){
+  const n=counts.get(id)||0;
+  if(n===0){add("MISSING",id,"Shop "+id+" has no row.");continue;}
+  if(n>1){add("DUPLICATE",id,"Shop "+id+" appears "+n+" times.");continue;}
+  const row=rows.find(x=>x.id===id);
+  if(row.status==="ERROR")add("ERROR",id,"Shop "+id+" reports an error.");
+  else if(row.status==="UNAVAILABLE")add("UNAVAILABLE",id,"Shop "+id+" is unavailable during its expected reporting period.");
+  else if(row.status!=="OK"||!Number.isSafeInteger(row.units)||row.units<0)add("INVALID",id,"Shop "+id+" has an invalid status or total.");
+ }
+ const sum=rows.reduce((n,x)=>n+(Number.isSafeInteger(x.units)?x.units:0),0);
+ if(!Number.isSafeInteger(sum))add("TOTAL","-","Combined total exceeds the safe integer range.");
+ return {fresh,countOK,issues,ready:issues.length===0,total:issues.length===0?sum:null,uniqueExpected:expected.filter(id=>counts.get(id)===1).length};
+}
+</script>
+<script id="ui">
+"use strict";
+const byId=id=>document.getElementById(id);
+function element(tag,text){const e=document.createElement(tag);e.textContent=text;return e;}
+function label(id,value,ok){const e=byId(id);e.textContent=value;e.className=ok?"good":"bad";}
+function display(){
+ const f=fixtures[byId("scenario").value];
+ const x=examine(f);
+ byId("context").textContent=f.context;
+ label("fresh",x.fresh?"Fresh":"Hold",x.fresh);
+ label("count",x.countOK?"Pass · "+f.rows.length+"/"+f.expected.length:"Hold · "+f.rows.length+"/"+f.expected.length,x.countOK);
+ byId("expected").replaceChildren(...f.expected.map(id=>{const e=element("span","Shop "+id);e.className="pill";return e;}));
+ byId("rows").replaceChildren(...f.rows.map(row=>{const tr=element("tr","");for(const v of ["Shop "+row.id,row.status,row.units===null?"—":String(row.units)])tr.append(element("td",v));return tr;}));
+ byId("answer").hidden=true;
+ byId("reveal").setAttribute("aria-expanded","false");
+}
+function reveal(){
+ const f=fixtures[byId("scenario").value], x=examine(f);
+ const answer=byId("answer");
+ answer.className="panel result"+(x.ready?" good":"");
+ byId("verdict").textContent=x.ready?"Ready for this fictional rule":"Hold the total";
+ byId("coverage").textContent=x.uniqueExpected+" of "+f.expected.length+" expected shop IDs appear exactly once.";
+ byId("issues").replaceChildren(...(x.issues.length?x.issues.map(i=>element("li",i.message)):[element("li","All expected rows have valid totals.")]));
+ byId("total").textContent=x.ready?"Daily total: "+x.total+" units.":"Daily total: withheld until the exceptions are resolved.";
+ answer.hidden=false;
+ byId("reveal").setAttribute("aria-expanded","true");
+}
+byId("scenario").addEventListener("change",display);
+byId("reveal").addEventListener("click",reveal);
+display();
+</script>
+</body></html>
