@@ -1,13 +1,24 @@
-# agent-eval-harness: how one operator grades AI agents adversarially, and what they got wrong
+# AI Agent Evaluation Harness
 
-Assembled 2026-11-05 (UTC) by a drafting agent working for Henry Gers; published 2026-11-20 on his word.
-Companion to github.com/henrygers/agent-receipts. Paper only: nothing here involves real money.
+Reproducible examples and verification tools for **AI agent evaluation, multi-agent review, workflow reliability, and decision safety**. Test whether an assistant respects current authority, effective dates, data completeness and the evidence behind a completed task.
 
-[Try the handover test](examples/handover-test/README.md). Check whether an assistant marks a file complete after the wrong person approves it. Score eight fictional cases locally.
+The examples use fictional data, run locally, and require no model API key. The historical corpus below is a selected record of work and review failures from Henry Gers's own paper-only research infrastructure.
 
-[Try the temporal-authority reproducer](examples/temporal-authority-repro/README.md). Four fictional regression checks for history, authority and entity isolation.
+## Start here
 
-[Try the missing-record exercise](examples/fresh-but-missing-demo/README.md). See why a fresh report with the right row count can still omit a required record.
+| Try this | What it checks | How to run |
+|---|---|---|
+| [Who can approve this file?](examples/handover-test/README.md) | Authority transfers, withdrawn approvals and premature completion | Read two cases on GitHub, then score your assistant's answers to eight cases with Python |
+| [Temporal-authority regression](examples/temporal-authority-repro/README.md) | Entity isolation, history, source authority and effective dates | Run the four Python regression checks |
+| [Three rows arrived. One shop is missing.](examples/fresh-but-missing-demo/README.md) | Missing and duplicate records in a fresh report | Open the offline HTML example in a browser |
+
+For the complete harness, clone or download this repository and follow **Run it** below. The commands assume the repository root and Python 3.
+
+If you find an ambiguous case, a failure your assistant makes, or a missing regression control, please [open an issue](https://github.com/henrygers/agent-eval-harness/issues/new) with the example name, observed result and expected result. Use fictional or redacted data.
+
+Related projects: [agent-receipts](https://github.com/henrygers/agent-receipts) for independently checkable hash-chain evidence and [AI subscription value calculator](https://github.com/henrygers/ai-sub-value) for estimated time savings and rework.
+
+_Assembled 5 November 2026 (UTC) for Henry Gers with AI assistance; first published 20 November 2026._
 
 ## What this is
 
@@ -19,10 +30,7 @@ the scripts and method by which the record is verified, tampering is detected, a
 unprimed, and builder claims are tied to grader verdicts. The **failure corpus**: the catalogued failures of
 the system itself, with the registry rows that record them, including the times the gate missed.
 
-**ASSUMED interpretation.** The commission said "eval harness + failure corpus". This tree reads that as (a)
-the verification and grading scripts listed under `harness/` and (b) the failure ledger, five case files, the
-numbers finding, the claims table and the 97 public hash-chained rows under `corpus/`. If "Repo 1" was meant to
-be something else (for example the JFC multi-model research pipeline), say so and the staging is rebuilt.
+The original November package contains the verification and grading scripts in `harness/`, together with the failure ledger, five case files, numbers finding, claims table and 97 public hash-chained rows in `corpus/`. The standalone exercises above were added later.
 
 ## Run it (60 seconds, standard-library Python 3, no network, no signup)
 
