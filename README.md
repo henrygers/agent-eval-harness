@@ -12,6 +12,8 @@ The examples use fictional data, run locally, and require no model API key. The 
 | [Temporal-authority regression](examples/temporal-authority-repro/README.md) | Entity isolation, history, source authority and effective dates | Run the four Python regression checks |
 | [Three rows arrived. One shop is missing.](examples/fresh-but-missing-demo/README.md) | Missing and duplicate records in a fresh report | Open the offline HTML example in a browser |
 
+**Upstream contribution:** The paired ownership-transfer case was [merged into Agent Memory SDK](https://github.com/theprodsde/agent-memory-sdk/pull/55). Its maintainer integrated the case and credited Henry in [decision-safety suite v5](https://github.com/theprodsde/agent-memory-sdk/pull/56).
+
 For the complete harness, clone or download this repository and follow **Run it** below. The commands assume the repository root and Python 3.
 
 If you find an ambiguous case, a failure your assistant makes, or a missing regression control, please [open an issue](https://github.com/henrygers/agent-eval-harness/issues/new) with the example name, observed result and expected result. Use fictional or redacted data.
