@@ -6,6 +6,8 @@ The examples use fictional data, run locally, and require no model API key. The 
 
 ## Start here
 
+**[Download all three offline exercises (ZIP)](https://github.com/henrygers/agent-eval-harness/releases/download/examples-v0.1.0/agent-eval-examples-v0.1.0.zip)** and open the start guide. No need to clone the full repository.
+
 | Try this | What it checks | How to run |
 |---|---|---|
 | [Who can approve this file?](examples/handover-test/README.md) | Authority transfers, withdrawn approvals and premature completion | Read two cases on GitHub, then score your assistant's answers to eight cases with Python |
