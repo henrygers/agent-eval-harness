@@ -1,0 +1,6 @@
+{"sample":"q01","epoch":1,"scorer":"mc","instance":"strict","grade":1,"choice":"A"}
+{"sample":"q01","epoch":1,"scorer":"mc","instance":"lenient","grade":1,"choice":"A"}
+{"sample":"q02","epoch":1,"scorer":"mc","instance":"strict","grade":0,"choice":"C"}
+{"sample":"q02","epoch":1,"scorer":"mc","instance":"lenient","grade":0,"choice":"C"}
+{"sample":"q01","epoch":2,"scorer":"mc","instance":"strict","grade":0,"choice":"D"}
+{"sample":"q01","epoch":2,"scorer":"mc","instance":"lenient","grade":1,"choice":"D"}

@@ -37,6 +37,8 @@ The examples use fictional data, run locally, and require no model API key. The 
 | [Temporal-authority regression](examples/temporal-authority-repro/README.md) | Entity isolation, history, source authority and effective dates | Run the four Python regression checks |
 | [Three rows arrived. One shop is missing.](examples/fresh-but-missing-demo/README.md) | Missing and duplicate records in a fresh report | Open the offline HTML example in a browser |
 
+[Same score, different answers](examples/same-score/README.md) is a separate Python example. See how two grades can flip at 50% accuracy, then detect a question missing from both runs with an independent list of expected cases. Available in the repository only.
+
 **Upstream contribution:** The paired ownership-transfer case was [merged into Agent Memory SDK](https://github.com/theprodsde/agent-memory-sdk/pull/55). Its maintainer integrated the case and credited Henry in [decision-safety suite v5](https://github.com/theprodsde/agent-memory-sdk/pull/56).
 
 For the complete harness, clone or download this repository and follow **Run it** below. The commands assume the repository root and Python 3.
